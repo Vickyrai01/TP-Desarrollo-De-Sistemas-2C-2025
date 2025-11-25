@@ -1,5 +1,5 @@
 import express from "express";
-import logger from "../logger/logger.js";
+import logger from "./logger/logger.js";
 import swaggerUi from "swagger-ui-express";
 import YAML from "yamljs";
 import cors from "cors";
@@ -13,7 +13,7 @@ export default class Server {
     this.app.use(express.json());
     this.app.use(
       cors({
-        origin: "http://localhost:3000", // frontend React
+        origin: process.env.FRONTEND_BASE_URL, // frontend React
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
         credentials: true,
       }),

@@ -1,5 +1,5 @@
 import Pedido from "../models/entities/Pedido.js";
-import logger from "../../logger/logger.js";
+import logger from "../logger/logger.js";
 import {
   reducirStocks,
   aumentarStocks,
@@ -29,7 +29,7 @@ export default class pedidoService {
 
     validarStock(items);
 
-    items = await this.actualizarStock(items, EstadoPedido.PENDIENTE);
+    items = await this.actualizarStock(items, EstadoPedido.CONFIRMADO);
 
     const direccionEntrega = obtenerDireccion(pedidoData);
     const nuevoPedido = new Pedido(usuario, items, moneda, direccionEntrega);
