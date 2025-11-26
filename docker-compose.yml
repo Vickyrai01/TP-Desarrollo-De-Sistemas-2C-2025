@@ -23,15 +23,13 @@ services:
     volumes:
       - mongo_data:/data/test
   keycloak:
-    image: quay.io/keycloak/keycloak:26.4.4
-    command: start-dev
     volumes:
       - /c/Users/agust/Downloads/keycloak-26.4.4/keycloak-26.4.4/themes:/opt/keycloak/themes
     image: quay.io/keycloak/keycloak:latest
     command: ["start"]
     environment:
       KC_DB: postgres
-      
+
       KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
       KC_DB_USERNAME: keycloak
       KC_DB_PASSWORD: keycloak
