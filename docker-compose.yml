@@ -22,23 +22,23 @@ services:
       - "27017:27017"
     volumes:
       - mongo_data:/data/test
-  keycloak:
-    volumes:
-      - /c/Users/agust/Downloads/keycloak-26.4.4/keycloak-26.4.4/themes:/opt/keycloak/themes
-    image: quay.io/keycloak/keycloak:latest
-    command: ["start"]
-    environment:
-      KC_DB: postgres
-
-      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
-      KC_DB_USERNAME: keycloak
-      KC_DB_PASSWORD: keycloak
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin
-    ports:
-      - "8080:8080"
-    depends_on:
-      - postgres
+keycloak:
+  image: quay.io/keycloak/keycloak:latest
+  command: ["start-dev"]
+  environment:
+    KC_DB: postgres
+    KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+    KC_DB_USERNAME: keycloak
+    KC_DB_PASSWORD: keycloak
+    KC_TRANSACTION_XA_ENABLED: false
+    KEYCLOAK_ADMIN: admin
+    KEYCLOAK_ADMIN_PASSWORD: admin
+  ports:
+    - "8080:8080"
+  depends_on:
+    - postgres
+  volumes:
+    - /c/Users/agust/Downloads/keycloak-26.4.4/keycloak-26.4.4/themes:/opt/keycloak/themes
 
   postgres:
     image: postgres:16
