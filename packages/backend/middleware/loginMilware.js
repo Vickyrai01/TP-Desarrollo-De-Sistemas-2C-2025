@@ -4,7 +4,7 @@ const logAxiosKeycloakError = (error) => {
   logger.error("===== KEYCLOAK/Axios ERROR =====");
 
   if (error.response) {
-    logger.error("📡 SERVER RESPONSE:");
+    logger.error("SERVER RESPONSE:");
     logger.error("Status: " + error.response.status);
     logger.error("StatusText: " + error.response.statusText);
     logger.error("Data: " + JSON.stringify(error.response.data, null, 2));
@@ -12,12 +12,12 @@ const logAxiosKeycloakError = (error) => {
   }
 
   if (error.request) {
-    logger.error("❌ NO RESPONSE FROM SERVER");
+    logger.error("NO RESPONSE FROM SERVER");
     logger.error("Request:", error.request);
     return;
   }
 
-  logger.error("⚠️ REQUEST CONFIG ERROR");
+  logger.error("REQUEST CONFIG ERROR");
   logger.error("Message: " + error.message);
 };
 
@@ -108,6 +108,9 @@ export default function keycloakErrorHandler(err, req, res, next) {
   // Respuesta inesperada
   // ============================
   if (isAxios && !kc) {
+    
+    logger.errror("RESPUESTA_INVALIDA_KEYCLOAK",response);
+
     return res.status(500).json({
       error: "RESPUESTA_INVALIDA_KEYCLOAK",
       message: "Keycloak devolvió una respuesta inesperada.",
