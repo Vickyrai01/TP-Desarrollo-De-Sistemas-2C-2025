@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-// import arrow icon removed - button will be text-only
 import "./ProductFilters.css";
 
 const ProductFilters = ({ onApply, initial = {} }) => {
@@ -41,6 +40,9 @@ const ProductFilters = ({ onApply, initial = {} }) => {
 
   return (
     <div className="product-filters-wrapper">
+      <div className="filters-header">
+        <h3>Filtros de productos</h3>
+      </div>
       <form
         className="product-filters"
         onSubmit={handleApply}
@@ -48,82 +50,97 @@ const ProductFilters = ({ onApply, initial = {} }) => {
         role="search"
       >
         <fieldset>
-          <legend className="sr-only">Filtros de productos</legend>
 
-          <input
-            placeholder="Buscar título"
-            value={titulo}
-            onChange={(e) => setTitulo(e.target.value)}
-            aria-label="Buscar por título del producto"
-          />
+          <div className="input-wrapper">
+            <input
+              placeholder="Buscar título"
+              value={titulo}
+              onChange={(e) => setTitulo(e.target.value)}
+              aria-label="Buscar por título del producto"
+            />
+          </div>
 
-          <input
-            placeholder="Categoría"
-            value={categoria}
-            onChange={(e) => setCategoria(e.target.value)}
-            aria-label="Filtrar por categoría"
-          />
+          <div className="input-wrapper">
+            <input
+              placeholder="Categoría"
+              value={categoria}
+              onChange={(e) => setCategoria(e.target.value)}
+              aria-label="Filtrar por categoría"
+            />
+          </div>
 
-          <input
-            type="number"
-            placeholder="Precio min"
-            value={precioMin}
-            onChange={(e) => setPrecioMin(e.target.value)}
-            aria-label="Precio mínimo"
-          />
+          <div className="input-row">
+            <div className="input-wrapper small">
+              <input
+                type="number"
+                placeholder="Precio min"
+                value={precioMin}
+                onChange={(e) => setPrecioMin(e.target.value)}
+                aria-label="Precio mínimo"
+              />
+            </div>
 
-          <input
-            type="number"
-            placeholder="Precio max"
-            value={precioMax}
-            onChange={(e) => setPrecioMax(e.target.value)}
-            aria-label="Precio máximo"
-          />
+            <div className="input-wrapper small">
+              <input
+                type="number"
+                placeholder="Precio max"
+                value={precioMax}
+                onChange={(e) => setPrecioMax(e.target.value)}
+                aria-label="Precio máximo"
+              />
+            </div>
+          </div>
 
-          <select
-            value={activo}
-            onChange={(e) => setActivo(e.target.value)}
-            aria-label="Filtrar por estado del producto"
-          >
-            <option value="">Todos</option>
-            <option value="true">Activos</option>
-            <option value="false">No activos</option>
-          </select>
+          <div className="input-wrapper">
+            <select
+              value={activo}
+              onChange={(e) => setActivo(e.target.value)}
+              aria-label="Filtrar por estado del producto"
+            >
+              <option value="">Todos</option>
+              <option value="true">Activos</option>
+              <option value="false">No activos</option>
+            </select>
+          </div>
 
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            aria-label="Ordenar por"
-          >
-            <option value="ventas">Ventas</option>
-            <option value="precio">Precio</option>
-          </select>
+          <div className="input-wrapper">
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              aria-label="Ordenar por"
+            >
+              <option value="ventas">Ventas</option>
+              <option value="precio">Precio</option>
+            </select>
+          </div>
 
-          <select
-            value={order}
-            onChange={(e) => setOrder(e.target.value)}
-            aria-label="Orden ascendente o descendente"
-          >
-            <option value="desc">Descendente</option>
-            <option value="asc">Ascendente</option>
-          </select>
+          <div className="input-wrapper">
+            <select
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+              aria-label="Orden ascendente o descendente"
+            >
+              <option value="desc">Descendente</option>
+              <option value="asc">Ascendente</option>
+            </select>
+          </div>
         </fieldset>
 
         <div className="button-group">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={handleReset}
+            aria-label="Limpiar todos los filtros"
+          >
+            Limpiar
+          </button>
           <button
             type="submit"
             className="btn btn-primary contained"
             aria-label="Aplicar filtros de búsqueda"
           >
             Aplicar
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary outlined"
-            onClick={handleReset}
-            aria-label="Limpiar todos los filtros"
-          >
-            Limpiar
           </button>
         </div>
       </form>

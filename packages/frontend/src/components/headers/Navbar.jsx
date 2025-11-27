@@ -119,16 +119,17 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Mobile Drawer with Auth Options */}
-      <MobileDrawer
-        isOpen={isMobile && menuAbierto}
-        onClose={cerrarMenu}
-        id="drawer-menu"
-        ariaLabel="Menú de navegación móvil"
-      >
-        {isAuthenticated ? (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2 }}>
-            <NavbarDetalle />
+      {/* Mobile Drawer with NavbarDetalle Options */}
+      {isMobile && isVisible && (
+        <MobileDrawer
+          isOpen={menuAbierto}
+          onClose={cerrarMenu}
+          id="drawer-menu"
+          ariaLabel="Menú de navegación móvil"
+          className="drawer-light"
+        >
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2, backgroundColor: "#f5f5f5", minHeight: "auto" }}>
+            {isAuthenticated && <NavbarDetalle />}
             <div
               className="drawer-link"
               role="button"
@@ -145,41 +146,8 @@ const Navbar = () => {
               Cerrar sesión
             </div>
           </Box>
-        ) : (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 1, p: 2 }}>
-            <div
-              className="drawer-link"
-              role="button"
-              tabIndex={0}
-              onClick={() => {
-                registrar();
-                cerrarMenu();
-              }}
-              onKeyPress={() => {
-                registrar();
-                cerrarMenu();
-              }}
-            >
-              Creá tu cuenta
-            </div>
-            <div
-              className="drawer-link"
-              role="button"
-              tabIndex={0}
-              onClick={() => {
-                login();
-                cerrarMenu();
-              }}
-              onKeyPress={() => {
-                login();
-                cerrarMenu();
-              }}
-            >
-              Ingresá
-            </div>
-          </Box>
-        )}
-      </MobileDrawer>
+        </MobileDrawer>
+      )}
     </header>
   );
 };
